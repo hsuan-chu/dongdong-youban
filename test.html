@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>動動有伴 測試範例版</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 溫柔、大字、像孫子幫長輩設好的手機小本子
+   IDEA: 一本「散步手帳」：公園小路、一頁一件事
+   PICTURE: 首頁是小路、樹與長椅的插畫；進步頁是七天長條圖
+   COLOUR and TYPE: 苔綠為主、杏桃為輔、暖白底；Noto Sans TC 粗體大字
+   LAYOUT: 單欄手機版，最寬 520px，大按鈕 64px 以上 */
+:root{color-scheme:light dark;
+--bg:light-dark(#faf6ee,#141a14);--card:light-dark(#ffffff,#1f271f);--ink:light-dark(#2a3a26,#eef3e8);--mute:light-dark(#5f6d58,#b5c2ab);
+--green:light-dark(#5e8a3e,#8fbf6a);--green-d:light-dark(#3f6a26,#b4dc8f);--green-l:light-dark(#e8f1dc,#26341f);
+--peach:light-dark(#ee8f6e,#f3a184);--peach-l:light-dark(#fde8dd,#3a2820);--sun:light-dark(#f6ecd3,#2f2b1d);--line:light-dark(#dde5d2,#33402d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.app{max-width:520px;margin:0 auto;min-height:100vh;padding:0 18px 40px}
+h1,h2{margin:0;line-height:1.15;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--peach);outline-offset:3px}
+.view{display:none}.view.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<style>
+.top{display:flex;align-items:center;gap:10px;padding:18px 0 10px;min-height:72px}
+.top h2{font-size:24px;font-weight:700;flex:1;text-align:center}
+.back{width:52px;height:52px;border-radius:50%;border:0;background:var(--green-l);color:var(--green-d);font-size:26px;display:grid;place-items:center}
+.spacer{width:52px}
+.brand{font-size:22px;font-weight:700;flex:1}
+.heart{color:var(--peach);font-size:26px}
+</style>
+
+<!-- 首頁 -->
+<section class="view" id="v-home" aria-label="首頁">
+<style>
+.hero{position:relative;border-radius:28px;overflow:hidden;background:linear-gradient(180deg,var(--sun),var(--green-l));padding:26px 22px 0;text-align:center}
+.hero h1{font-size:clamp(34px,9vw,44px);font-weight:900;letter-spacing:.04em}
+.hero p{margin:10px 0 0;color:var(--mute);font-size:17px}
+.hero svg{display:block;width:100%;height:auto;margin-top:8px}
+.today{margin:16px 0 4px;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px 18px;display:flex;align-items:center;gap:14px}
+.today b{font-size:28px;color:var(--green-d);white-space:nowrap}
+.today span{color:var(--mute);font-size:16px}
+.menu{display:grid;gap:14px;margin-top:16px}
+.mbtn{display:flex;align-items:center;gap:16px;width:100%;min-height:84px;padding:14px 20px;border-radius:22px;border:0;font-size:26px;font-weight:700;text-align:left}
+.mbtn svg{width:44px;height:44px;flex:none}
+.mbtn i{margin-left:auto;font-style:normal;font-size:30px;opacity:.6}
+.m1{background:var(--green-l);color:var(--green-d)}.m2{background:var(--sun);color:#8a5a12}.m3{background:var(--peach-l);color:#b4512f}
+:root[data-theme=dark] .m2,:root:not([data-theme=light]) .m2{color:light-dark(#8a5a12,#f2cf86)}
+:root[data-theme=dark] .m3,:root:not([data-theme=light]) .m3{color:light-dark(#b4512f,#f6b49b)}
+.help{margin-top:22px;background:var(--card);border-radius:20px;padding:16px 20px;border:2px dashed var(--line)}
+.help summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.help ol{margin:6px 0 0;padding-left:1.4em}
+.help li{margin:6px 0}
+</style>
+<div class="top"><div class="brand">動動有伴 <small style="font-size:14px;font-weight:500;background:var(--sun);border-radius:10px;padding:2px 8px">測試範例版</small></div><span class="heart" aria-hidden="true">♥</span></div>
+<div class="hero">
+  <h1>今天也一起<br>動一動</h1>
+  <p>依自己的步調活動，<br>記錄今天的進步與好心情！</p>
+  <svg viewBox="0 0 400 170" aria-hidden="true">
+    <defs><linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9cf7f"/><stop offset="1" stop-color="#7fae55"/></linearGradient>
+    <g id="tree"><rect x="-4" y="0" width="8" height="40" rx="3" fill="#8a6440"/><circle cx="0" cy="-8" r="26" fill="#86b65a"/><circle cx="-12" cy="-18" r="15" fill="#a3cc75"/></g></defs>
+    <ellipse cx="60" cy="40" rx="30" ry="10" fill="#fff" opacity=".7"/>
+    <path d="M0 120 Q100 80 200 110 T400 95 V170 H0Z" fill="url(#hill)"/>
+    <path d="M150 170 C190 140 230 130 300 118 L318 122 C250 138 220 150 200 170Z" fill="#efe0bd"/>
+    <use href="#tree" transform="translate(52 92)"/><use href="#tree" transform="translate(340 70) scale(1.3)"/><use href="#tree" transform="translate(95 108) scale(.7)"/>
+    <g transform="translate(250 112)"><rect x="0" y="0" width="54" height="6" rx="2" fill="#9b6b42"/><rect x="0" y="-12" width="54" height="5" rx="2" fill="#9b6b42"/><rect x="4" y="6" width="4" height="12" fill="#6e4a2b"/><rect x="46" y="6" width="4" height="12" fill="#6e4a2b"/></g>
+    <g transform="translate(205 96)"><circle cx="0" cy="0" r="7" fill="#f2c9a5"/><path d="M-7 10 Q0 4 7 10 L6 30 H-6Z" fill="#ee8f6e"/><path d="M-4 30 L-9 46 M4 30 L10 45" stroke="#4d5b44" stroke-width="4" stroke-linecap="round"/><path d="M-6 14 L-13 26 M6 14 L13 24" stroke="#f2c9a5" stroke-width="3.5" stroke-linecap="round"/></g>
+  </svg>
+</div>
+<div class="today" id="todayBox"></div>
+<nav class="menu">
+  <button class="mbtn m1" data-go="record"><svg viewBox="0 0 48 48"><g fill="currentColor"><ellipse cx="16" cy="18" rx="7" ry="11"/><circle cx="15" cy="35" r="4.5"/><ellipse cx="33" cy="14" rx="7" ry="11" transform="rotate(10 33 14)"/><circle cx="34" cy="31" r="4.5"/></g></svg>記錄活動<i>›</i></button>
+  <button class="mbtn m2" data-go="progress"><svg viewBox="0 0 48 48"><rect x="6" y="26" width="9" height="16" rx="2" fill="#f0a63c"/><rect x="20" y="16" width="9" height="26" rx="2" fill="#e88b2e"/><rect x="34" y="6" width="9" height="36" rx="2" fill="#d4702a"/></svg>我的小進步<i>›</i></button>
+  <button class="mbtn m3" data-go="share"><svg viewBox="0 0 48 48"><path d="M24 42 C8 30 4 22 4 15 A10 10 0 0 1 24 11 A10 10 0 0 1 44 15 C44 22 40 30 24 42Z" fill="#f08a72"/></svg>分享鼓勵<i>›</i></button>
+</nav>
+<details class="help">
+  <summary>使用說明（點我打開）</summary>
+  <ol>
+    <li>打開網頁，按「記錄活動」。</li>
+    <li>填寫今日活動、步數或時間，選擇心情後按「儲存紀錄」。</li>
+    <li>在「我的小進步」查看近七天紀錄，或按「分享鼓勵」傳給夥伴。</li>
+  </ol>
+  <p style="color:var(--mute);font-size:15px;margin:8px 0 0">小提醒：散步時不用看手機，走完再回來記錄就好。紀錄只存在這支手機的瀏覽器裡。</p>
+</details>
+</section>
+
+<!-- 記錄活動 -->
+<section class="view" id="v-record" aria-label="記錄今天的活動">
+<style>
+.form{background:var(--card);border-radius:24px;padding:20px;display:grid;gap:22px;border:2px solid var(--line)}
+.lab{display:flex;align-items:center;gap:10px;font-weight:700;font-size:21px;margin-bottom:10px}
+.lab small{font-weight:400;color:var(--mute);font-size:15px}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.chip{min-height:64px;border-radius:16px;border:2px solid var(--line);background:var(--bg);font-size:19px;font-weight:500;display:grid;place-items:center;padding:6px;line-height:1.2}
+.chip span{font-size:24px;display:block}
+.chip[aria-pressed=true]{border-color:var(--green);background:var(--green-l);color:var(--green-d);font-weight:700;box-shadow:0 0 0 2px var(--green) inset}
+.seg{display:flex;gap:8px;margin-bottom:10px}
+.seg button{flex:1;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-size:17px}
+.seg button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+.num{display:flex;align-items:center;gap:10px}
+.num input{flex:1;height:64px;border-radius:16px;border:2px solid var(--line);background:var(--bg);font-size:30px;font-weight:700;padding:0 16px;width:100%}
+.num input:focus{border-color:var(--green);outline:none}
+.num em{font-style:normal;font-size:20px;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.quick button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--green-l);color:var(--green-d);font-size:16px}
+.moods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.moods .chip span{font-size:30px}
+.save{width:100%;min-height:72px;border:0;border-radius:36px;background:var(--green);color:#fff;font-size:26px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 6px 0 var(--green-d)}
+.save:active{transform:translateY(3px);box-shadow:0 3px 0 var(--green-d)}
+.err{color:#c0392b;font-size:17px;min-height:1.6em;margin:-8px 0 0;text-align:center}
+.done{text-align:center;background:var(--card);border-radius:24px;padding:28px 20px;border:2px solid var(--line)}
+.done .big{font-size:64px;line-height:1}
+.done h2{font-size:30px;margin:12px 0 6px}
+.done p{color:var(--mute);margin:0 0 18px}
+.done .row{display:grid;gap:12px}
+.ghost{min-height:60px;border-radius:30px;border:2px solid var(--green);background:transparent;color:var(--green-d);font-size:21px;font-weight:700}
+.warm{min-height:60px;border-radius:30px;border:0;background:var(--peach);color:#fff;font-size:21px;font-weight:700}
+</style>
+<div class="top"><button class="back" data-go="home" aria-label="回首頁">←</button><h2>記錄今天的活動</h2><div class="spacer"></div></div>
+<form class="form" id="recForm" novalidate>
+  <div><div class="lab">🚶 活動</div><div class="chips" id="acts"></div></div>
+  <div>
+    <div class="lab">👣 步數或時間 <small>(選一種填)</small></div>
+    <div class="seg" id="unitSeg"><button type="button" data-u="steps" aria-pressed="true">步數</button><button type="button" data-u="mins" aria-pressed="false">活動時間</button></div>
+    <div class="num"><input id="amt" type="number" inputmode="numeric" min="1" max="50000" placeholder="例如 3280" aria-label="數量"><em id="unitLbl">步</em></div>
+    <div class="quick" id="quick"></div>
+  </div>
+  <div><div class="lab">🙂 心情 <small>(選一個)</small></div><div class="moods" id="moods"></div></div>
+  <p class="err" id="err" role="alert"></p>
+  <button class="save" type="submit">✓ 儲存紀錄</button>
+</form>
+<div class="done" id="doneBox" hidden>
+  <div class="big">🎉</div>
+  <h2>儲存好了！</h2>
+  <p id="doneMsg"></p>
+  <div class="row">
+    <button class="warm" data-go="share">♥ 分享鼓勵給夥伴</button>
+    <button class="ghost" data-go="progress">看我的小進步</button>
+    <button class="ghost" data-go="home">回首頁</button>
+  </div>
+</div>
+</section>
+
+<!-- 我的小進步 -->
+<section class="view" id="v-progress" aria-label="我的小進步">
+<style>
+.panel{background:var(--card);border-radius:24px;padding:20px;border:2px solid var(--line)}
+.panel h3{margin:0 0 4px;font-size:21px}
+.legend{color:var(--mute);font-size:15px;margin:0 0 14px}
+.bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:230px;border-bottom:2px solid var(--line)}
+.bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.bar b{font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;margin-bottom:4px}
+.bar div{width:100%;max-width:44px;border-radius:10px 10px 4px 4px;background:#b7d396;min-height:4px;transition:height .4s}
+.bar.top div{background:var(--green)}
+.bar.today div{outline:3px solid var(--peach);outline-offset:2px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;font-size:16px;margin-top:6px}
+.days span small{display:block;font-size:13px;color:var(--mute)}
+.sum{margin-top:16px;background:var(--sun);border-radius:20px;padding:16px 18px}
+.sum h3{display:flex;gap:8px;align-items:center}
+.sum p{margin:4px 0 0;font-size:19px}
+.list{margin-top:16px}
+.item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.item .em{font-size:28px}
+.item .tx{flex:1}
+.item .tx small{display:block;color:var(--mute);font-size:15px}
+.item b{white-space:nowrap;color:var(--green-d)}
+.del{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--mute);font-size:18px}
+.empty{color:var(--mute);text-align:center;padding:18px 0}
+.share-big{margin-top:18px;width:100%;min-height:72px;border:0;border-radius:36px;background:var(--peach);color:#fff;font-size:26px;font-weight:700}
+.note{font-size:14px;color:var(--mute);text-align:center;margin:14px 0 0}
+.note button{border:0;background:none;color:var(--green-d);text-decoration:underline;font-size:14px;min-height:44px}
+</style>
+<div class="top"><button class="back" data-go="home" aria-label="回首頁">←</button><h2>我的小進步</h2><div class="spacer"></div></div>
+<div class="panel">
+  <h3>過去 7 天的步數</h3>
+  <p class="legend">深綠色是這週走最多的一天，橘框是今天。只和自己比，不排名。</p>
+  <div class="bars" id="bars"></div>
+  <div class="days" id="days"></div>
+  <div class="sum"><h3>🏆 本週小總結</h3><p id="sumTxt"></p></div>
+  <div class="list"><h3>最近的紀錄</h3><div id="list"></div></div>
+</div>
+<button class="share-big" data-go="share">♥ 分享鼓勵</button>
+<p class="note" id="sampleNote"></p>
+</section>
+
+<!-- 分享鼓勵 -->
+<section class="view" id="v-share" aria-label="分享鼓勵">
+<style>
+.msg{background:var(--peach-l);border-radius:24px;padding:22px;font-size:21px;line-height:1.7;white-space:pre-wrap;border:2px solid transparent}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.pick button{min-height:48px;padding:0 16px;border-radius:24px;border:2px solid var(--line);background:var(--card);font-size:17px}
+.pick button[aria-pressed=true]{border-color:var(--peach);background:var(--peach);color:#fff;font-weight:700}
+.acts{display:grid;gap:12px;margin-top:6px}
+.line{display:flex;align-items:center;justify-content:center;gap:10px;min-height:68px;border-radius:34px;background:#06c755;color:#fff;font-size:23px;font-weight:700;text-decoration:none}
+.copy{min-height:68px;border-radius:34px;border:2px solid var(--peach);background:var(--card);color:light-dark(#b4512f,#f6b49b);font-size:23px;font-weight:700}
+.toast{text-align:center;color:var(--green-d);font-weight:700;min-height:1.6em;margin:10px 0 0}
+.pal{margin-top:20px;font-size:16px;color:var(--mute);background:var(--card);border-radius:18px;padding:14px 18px;border:1px solid var(--line)}
+</style>
+<div class="top"><button class="back" data-go="home" aria-label="回首頁">←</button><h2>分享鼓勵</h2><div class="spacer"></div></div>
+<p style="margin:0 0 12px;color:var(--mute)">依照今天的紀錄，幫您寫好一段話。可以換一種說法，再傳給大學生夥伴。</p>
+<div class="msg" id="msg" aria-live="polite"></div>
+<div class="pick" id="tone" aria-label="換一種說法">
+  <button data-t="0" aria-pressed="true">溫暖版</button><button data-t="1" aria-pressed="false">開心版</button><button data-t="2" aria-pressed="false">邀約版</button>
+</div>
+<div class="acts">
+  <a class="line" id="lineBtn" href="#" target="_blank" rel="noopener">用 LINE 分享</a>
+  <button class="copy" id="copyBtn">複製文字</button>
+</div>
+<p class="toast" id="toast" role="status"></p>
+<div class="pal">青銀互相鼓勵就好，夥伴不一定要馬上回覆。若 LINE 沒有自動打開，可以按「複製文字」，再到 LINE 對話裡貼上。</div>
+</section>
+
+</div>
+
+<script>
+{
+const KEY='dongdong-v1';
+const ACTS=[['散步','🚶'],['伸展','🤸'],['唱歌','🎤'],['太極','🧘'],['騎車','🚲'],['其他','✨']];
+const MOODS=[['放鬆','😌'],['開心','😊'],['平靜','🙂'],['有活力','💪']];
+const WD='日一二三四五六';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>dkey(new Date());
+const fmt=n=>Number(n).toLocaleString('zh-TW');
+let mem=null;
+
+function sample(){
+  const st=[2100,3000,1800,3200,2600,4200],a=['散步','散步','伸展','散步','唱歌','散步'],m=['放鬆','開心','平靜','開心','有活力','開心'];
+  const out=[];
+  for(let i=6;i>=1;i--){const d=new Date();d.setDate(d.getDate()-i);if(i===3)continue;const k=6-i;out.push({id:'s'+i,date:dkey(d),act:a[k],unit:a[k]==='唱歌'?'mins':'steps',amt:a[k]==='唱歌'?30:st[k],mood:m[k],sample:true});}
+  return out;
+}
+function load(){
+  if(mem)return mem;
+  try{const r=localStorage.getItem(KEY);if(r){mem=JSON.parse(r);return mem;}}catch(e){}
+  mem={recs:sample()};save();return mem;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(mem));}catch(e){}}
+
+/* 導覽 */
+const VIEWS=['home','record','progress','share'];
+function show(){
+  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';
+  for(const n of VIEWS)$('#v-'+n).classList.toggle('on',n===v);
+  if(v==='home')renderHome();
+  if(v==='record')resetForm();
+  if(v==='progress')renderProgress();
+  if(v==='share')renderShare();
+  window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){e.preventDefault();location.hash=b.dataset.go==='home'?'home':b.dataset.go;}});
+window.addEventListener('hashchange',show);
+
+const recsOn=d=>load().recs.filter(r=>r.date===d);
+const stepsOn=d=>recsOn(d).filter(r=>r.unit==='steps').reduce((s,r)=>s+Number(r.amt),0);
+const minsOn=d=>recsOn(d).filter(r=>r.unit==='mins').reduce((s,r)=>s+Number(r.amt),0);
+const amtTxt=r=>r.unit==='steps'?fmt(r.amt)+' 步':fmt(r.amt)+' 分鐘';
+
+function renderHome(){
+  const s=stepsOn(today()),m=minsOn(today()),n=recsOn(today()).length;
+  $('#todayBox').innerHTML=n?`<b>${fmt(s)} 步</b><span>今天已記錄 ${n} 項活動${m?`，另外活動 ${m} 分鐘`:''}，很棒！</span>`
+    :`<b>☀️</b><span>今天還沒有紀錄。走完路、做完運動，再回來記下來就好。</span>`;
+}
+
+/* 記錄表單 */
+let st={act:'散步',unit:'steps',mood:''};
+const chipHTML=(arr,key)=>arr.map(([t,e])=>`<button type="button" class="chip" data-${key}="${t}" aria-pressed="false"><div><span>${e}</span>${t}</div></button>`).join('');
+$('#acts').innerHTML=chipHTML(ACTS,'a');
+$('#moods').innerHTML=chipHTML(MOODS,'m');
+function paint(){
+  for(const b of document.querySelectorAll('[data-a]'))b.setAttribute('aria-pressed',b.dataset.a===st.act);
+  for(const b of document.querySelectorAll('[data-m]'))b.setAttribute('aria-pressed',b.dataset.m===st.mood);
+  for(const b of document.querySelectorAll('[data-u]'))b.setAttribute('aria-pressed',b.dataset.u===st.unit);
+  $('#unitLbl').textContent=st.unit==='steps'?'步':'分鐘';
+  $('#amt').placeholder=st.unit==='steps'?'例如 3280':'例如 30';
+  const q=st.unit==='steps'?[1000,2000,3000,5000]:[10,20,30,60];
+  $('#quick').innerHTML=q.map(v=>`<button type="button" data-q="${v}">${fmt(v)} ${st.unit==='steps'?'步':'分'}</button>`).join('');
+}
+function resetForm(){st={act:'散步',unit:'steps',mood:''};$('#amt').value='';$('#err').textContent='';$('#recForm').hidden=false;$('#doneBox').hidden=true;paint();}
+$('#recForm').addEventListener('click',e=>{
+  const a=e.target.closest('[data-a]'),m=e.target.closest('[data-m]'),u=e.target.closest('[data-u]'),q=e.target.closest('[data-q]');
+  if(a){st.act=a.dataset.a;if(['唱歌','太極','伸展'].includes(st.act))st.unit='mins';else if(['散步'].includes(st.act))st.unit='steps';}
+  if(m)st.mood=m.dataset.m;
+  if(u){st.unit=u.dataset.u;$('#amt').value='';}
+  if(q)$('#amt').value=q.dataset.q;
+  if(a||m||u||q){$('#err').textContent='';paint();}
+});
+$('#recForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=parseInt($('#amt').value,10);
+  if(!v||v<1){$('#err').textContent=st.unit==='steps'?'請填寫今天走了幾步喔':'請填寫活動了幾分鐘喔';$('#amt').focus();return;}
+  if(st.unit==='mins'&&v>600||v>60000){$('#err').textContent='數字好像太大了，請再確認一次';return;}
+  if(!st.mood){$('#err').textContent='請選一個今天的心情';return;}
+  const d=load();d.recs.push({id:Date.now().toString(36),date:today(),act:st.act,unit:st.unit,amt:v,mood:st.mood,at:Date.now()});save();
+  $('#recForm').hidden=true;$('#doneBox').hidden=false;
+  $('#doneMsg').textContent=`今天${st.act} ${st.unit==='steps'?fmt(v)+' 步':v+' 分鐘'}，心情${st.mood}。今天也有一點點進步！`;
+});
+
+/* 進步 */
+function week(){const a=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);a.push(d);}return a;}
+function renderProgress(){
+  const w=week(),vals=w.map(d=>stepsOn(dkey(d))),max=Math.max(...vals,1),mi=vals.indexOf(Math.max(...vals));
+  $('#bars').innerHTML=vals.map((v,i)=>`<div class="bar${i===mi&&v?' top':''}${i===6?' today':''}"><b>${v?fmt(v):''}</b><div style="height:${v?Math.max(4,v/max*88):2}%"></div></div>`).join('');
+  $('#days').innerHTML=w.map((d,i)=>`<span>${i===6?'今天':WD[d.getDay()]}<small>${d.getMonth()+1}/${d.getDate()}</small></span>`).join('');
+  const active=w.filter(d=>recsOn(dkey(d)).length).length,best=Math.max(...vals);
+  $('#sumTxt').innerHTML=active?`這週有 <b>${active}</b> 天有活動${best?`，<br>最多的一天是 <b>${WD[w[mi].getDay()]==='日'?'星期日':'星期'+WD[w[mi].getDay()]}（${w[mi].getMonth()+1}/${w[mi].getDate()}）</b>，走了 <b>${fmt(best)}</b> 步！`:'！'}<br>繼續保持，已經很棒了！`:'這週還沒有紀錄，從今天開始也很好！';
+  const recs=load().recs.slice().sort((a,b)=>b.date.localeCompare(a.date)||(b.at||0)-(a.at||0)).slice(0,10);
+  const me=t=>(MOODS.find(m=>m[0]===t)||['','🙂'])[1],ae=t=>(ACTS.find(m=>m[0]===t)||['','✨'])[1];
+  $('#list').innerHTML=recs.length?recs.map(r=>{const d=new Date(r.date+'T00:00');return `<div class="item"><span class="em">${ae(r.act)}</span><div class="tx">${esc(r.act)} · 心情${esc(r.mood)} ${me(r.mood)}<small>${d.getMonth()+1}/${d.getDate()}（${WD[d.getDay()]}）${r.sample?' · 範例':''}</small></div><b>${esc(amtTxt(r))}</b><button class="del" data-del="${esc(r.id)}" aria-label="刪除這筆">✕</button></div>`}).join(''):'<p class="empty">還沒有紀錄喔</p>';
+  const hasS=load().recs.some(r=>r.sample);
+  $('#sampleNote').innerHTML=hasS?'標「範例」的是先放好的示範紀錄，方便測試圖表。<br><button id="clrS">清除範例紀錄</button>':'';
+}
+document.addEventListener('click',e=>{
+  const d=e.target.closest('[data-del]');
+  if(d){const x=load();x.recs=x.recs.filter(r=>r.id!==d.dataset.del);save();renderProgress();}
+  if(e.target.id==='clrS'){const x=load();x.recs=x.recs.filter(r=>!r.sample);save();renderProgress();}
+});
+
+/* 分享 */
+let tone=0;
+function makeMsg(){
+  const t=today(),rs=recsOn(t),s=stepsOn(t),m=minsOn(t);
+  const acts=[...new Set(rs.map(r=>r.act))].join('、'),mood=rs.length?rs[rs.length-1].mood:'';
+  const did=rs.length?`今天${acts}${s?`，走了 ${fmt(s)} 步`:''}${m?`，活動了 ${m} 分鐘`:''}，心情${mood}`:'今天還沒運動，不過休息也是照顧自己';
+  return [
+    `🌿 動動有伴\n${did}。\n今天也有一點點進步！\n也祝你今天讀書、工作都順順利利 😊`,
+    `🎉 報告好消息！\n${did}～\n今天也有一點點進步！\n你今天也辛苦了，一起加油 💪`,
+    `👣 動動有伴\n${did}。\n下次有空，要不要一起去散散步、聊聊天？\n不急著回，有空再說就好 ❤️`
+  ][tone];
+}
+function renderShare(){
+  const t=makeMsg();$('#msg').textContent=t;$('#toast').textContent='';
+  $('#lineBtn').href='https://line.me/R/share?text='+encodeURIComponent(t);
+  for(const b of document.querySelectorAll('[data-t]'))b.setAttribute('aria-pressed',+b.dataset.t===tone);
+}
+$('#tone').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){tone=+b.dataset.t;renderShare();}});
+$('#lineBtn').addEventListener('click',()=>{$('#toast').textContent='正在打開 LINE…';});
+$('#copyBtn').addEventListener('click',async()=>{
+  const t=makeMsg();
+  try{await navigator.clipboard.writeText(t);$('#toast').textContent='✓ 已複製！到 LINE 貼上就可以傳了';}
+  catch(e){const r=document.createRange();r.selectNodeContents($('#msg'));const s=getSelection();s.removeAllRanges();s.addRange(r);
+    try{document.execCommand('copy');$('#toast').textContent='✓ 已複製！到 LINE 貼上就可以傳了';}catch(_){$('#toast').textContent='已幫您選好文字，請長按後選「複製」';}}
+});
+
+show();
+}
+</script>
+</body>
+</html>

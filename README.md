@@ -8,8 +8,8 @@
 
 | 版本 | 路徑 | 用途 |
 |---|---|---|
-| 正式版 | `official/` | 沒有範例資料，給長輩日常使用 |
-| 測試範例版 | `test/` | 附 5 筆示範紀錄，12/11 課堂使用者測試用 |
+| 正式版 | `official.html` | 沒有範例資料，給長輩日常使用 |
+| 測試範例版 | `test.html` | 附 5 筆示範紀錄，12/11 課堂使用者測試用 |
 
 ## 功能
 
@@ -30,5 +30,5 @@
 到 repository 的 **Settings → Pages**，Source 選 `Deploy from a branch`，Branch 選 `main`、資料夾選 `/ (root)` 後儲存。約一分鐘後即可開啟：
 
 - 首頁：`https://<你的帳號>.github.io/<repo 名稱>/`
-- 正式版：`https://<你的帳號>.github.io/<repo 名稱>/official/`
-- 測試範例版：`https://<你的帳號>.github.io/<repo 名稱>/test/`
+- 正式版：`https://<你的帳號>.github.io/<repo 名稱>/official.html`
+- 測試範例版：`https://<你的帳號>.github.io/<repo 名稱>/test.html`
