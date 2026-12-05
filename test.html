@@ -172,9 +172,12 @@ button{cursor:pointer}
 .bar b{font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;margin-bottom:4px}
 .bar div{width:100%;max-width:44px;border-radius:10px 10px 4px 4px;background:#b7d396;min-height:4px;transition:height .4s}
 .bar.top div{background:var(--green)}
-.bar.today div{outline:3px solid var(--peach);outline-offset:2px}
+.bar.now div{outline:3px solid var(--peach);outline-offset:2px}
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;font-size:16px;margin-top:6px}
 .days span small{display:block;font-size:13px;color:var(--mute)}
+.mins{margin:14px 0 0;background:light-dark(#e2eff3,#1c2c31);color:light-dark(#2d6475,#9fd0de);border-radius:16px;padding:12px 16px;font-size:18px}
+.mins b{font-size:22px}
+.mins small{display:block;font-size:15px;opacity:.85}
 .sum{margin-top:16px;background:var(--sun);border-radius:20px;padding:16px 18px}
 .sum h3{display:flex;gap:8px;align-items:center}
 .sum p{margin:4px 0 0;font-size:19px}
@@ -196,6 +199,7 @@ button{cursor:pointer}
   <p class="legend">深綠色是這週走最多的一天，橘框是今天。只和自己比，不排名。</p>
   <div class="bars" id="bars"></div>
   <div class="days" id="days"></div>
+  <p class="mins" id="minsTxt" hidden></p>
   <div class="sum"><h3>🏆 本週小總結</h3><p id="sumTxt"></p></div>
   <div class="list"><h3>最近的紀錄</h3><div id="list"></div></div>
 </div>
@@ -409,8 +413,12 @@ $('#recForm').addEventListener('submit',e=>{
 function week(){const a=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);a.push(d);}return a;}
 function renderProgress(){
   const w=week(),vals=w.map(d=>stepsOn(dkey(d))),max=Math.max(...vals,1),mi=vals.indexOf(Math.max(...vals));
-  $('#bars').innerHTML=vals.map((v,i)=>`<div class="bar${i===mi&&v?' top':''}${i===6?' today':''}"><b>${v?fmt(v):''}</b><div style="height:${v?Math.max(4,v/max*88):2}%"></div></div>`).join('');
+  $('#bars').innerHTML=vals.map((v,i)=>`<div class="bar${i===mi&&v?' top':''}${i===6?' now':''}"><b>${v?fmt(v):''}</b><div style="height:${v?Math.max(4,v/max*88):2}%"></div></div>`).join('');
   $('#days').innerHTML=w.map((d,i)=>`<span>${i===6?'今天':WD[d.getDay()]}<small>${d.getMonth()+1}/${d.getDate()}</small></span>`).join('');
+  const byAct={};let totM=0;
+  for(const d of w)for(const r of recsOn(dkey(d)))if(r.unit==='mins'){byAct[r.act]=(byAct[r.act]||0)+Number(r.amt);totM+=Number(r.amt);}
+  $('#minsTxt').hidden=!totM;
+  if(totM)$('#minsTxt').innerHTML=`⏱ 本週其他活動累計 <b>${fmt(totM)}</b> 分鐘<small>${Object.entries(byAct).map(([a,n])=>esc(a)+' '+fmt(n)+' 分鐘').join('、')}（用時間記錄的活動不會出現在步數圖表裡）</small>`;
   const active=w.filter(d=>recsOn(dkey(d)).length).length,best=Math.max(...vals);
   $('#sumTxt').innerHTML=active?`這週有 <b>${active}</b> 天有活動${best?`，<br>最多的一天是 <b>${WD[w[mi].getDay()]==='日'?'星期日':'星期'+WD[w[mi].getDay()]}（${w[mi].getMonth()+1}/${w[mi].getDate()}）</b>，走了 <b>${fmt(best)}</b> 步！`:'！'}<br>繼續保持，已經很棒了！`:'這週還沒有紀錄，從今天開始也很好！';
   const recs=load().recs.slice().sort((a,b)=>b.date.localeCompare(a.date)||(b.at||0)-(a.at||0)).slice(0,10);
