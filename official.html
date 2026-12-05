@@ -412,7 +412,7 @@ function renderProgress(){
   const byAct={};let totM=0;
   for(const d of w)for(const r of recsOn(dkey(d)))if(r.unit==='mins'){byAct[r.act]=(byAct[r.act]||0)+Number(r.amt);totM+=Number(r.amt);}
   $('#minsTxt').hidden=!totM;
-  if(totM)$('#minsTxt').innerHTML=`⏱ 本週其他活動累計 <b>${fmt(totM)}</b> 分鐘<small>${Object.entries(byAct).map(([a,n])=>esc(a)+' '+fmt(n)+' 分鐘').join('、')}</small>`;
+  if(totM)$('#minsTxt').innerHTML=`⏱ 本週其他活動累計 <b>${fmt(totM)}</b> 分鐘<small>${Object.entries(byAct).map(([a,n])=>(ACTS.find(x=>x[0]===a)||['','✨'])[1]+' '+esc(a)+' '+fmt(n)+' 分鐘').join('、')}</small>`;
   const active=w.filter(d=>recsOn(dkey(d)).length).length,best=Math.max(...vals);
   $('#sumTxt').innerHTML=active?`這週有 <b>${active}</b> 天有活動${best?`，<br>最多的一天是 <b>${WD[w[mi].getDay()]==='日'?'星期日':'星期'+WD[w[mi].getDay()]}（${w[mi].getMonth()+1}/${w[mi].getDate()}）</b>，走了 <b>${fmt(best)}</b> 步！`:'！'}<br>繼續保持，已經很棒了！`:'這週還沒有紀錄，從今天開始也很好！';
   const recs=load().recs.slice().sort((a,b)=>b.date.localeCompare(a.date)||(b.at||0)-(a.at||0)).slice(0,10);
