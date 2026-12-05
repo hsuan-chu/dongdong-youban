@@ -94,7 +94,7 @@ button{cursor:pointer}
     <li>按「我的小進步」，查看近七天的紀錄；不小心記錯了，可以按紀錄旁的 ✕ 刪除。</li>
     <li>按「今日鼓勵」，看看給自己的鼓勵，按「換一句」可以換別句。</li>
     <li>按「分享鼓勵」，把今天的成果用 LINE 傳給家人朋友。</li>
-    <li>按「風景小卡」，上傳一張喜歡的風景照，寫一句心情，做成小卡後按「在LINE中分享」。</li>
+    <li>按「風景小卡」，上傳一張喜歡的風景照，寫一句心情，做成小卡後按「分享小卡」。</li>
   </ol>
   <p style="color:var(--mute);font-size:15px;margin:8px 0 0">小提醒：散步時不用看手機，走完再回來記錄就好。紀錄只存在這支手機的瀏覽器裡，照片也不會上傳到任何地方。</p>
 </details>
@@ -301,7 +301,7 @@ button{cursor:pointer}
   <img id="cardImg" alt="做好的風景小卡">
   <p class="tip" id="cardTip"></p>
   <div class="btns">
-    <button class="line" id="shareCard" type="button" style="border:0;width:100%">在LINE中分享</button>
+    <button class="line" id="shareCard" type="button" style="border:0;width:100%">分享小卡</button>
     <a class="ghost" id="saveCard" download="風景小卡.jpg">儲存圖片</a>
     <button class="ghost" id="againCard" type="button">重新製作</button>
   </div>
@@ -508,7 +508,7 @@ $('#makeBtn').addEventListener('click',async()=>{
     $('#cardImg').src=cardURL;$('#saveCard').href=cardURL;
     const canFile=!!(navigator.canShare&&navigator.canShare({files:[new File([b],'card.jpg',{type:'image/jpeg'})]}));
     shareFile=canFile;
-    $('#cardTip').textContent=canFile?'按「在LINE中分享」，在跳出的選單裡點 LINE，就能把小卡傳出去。':'請先長按上面的小卡選「儲存圖片」，再按「在LINE中分享」打開 LINE，從相簿把小卡傳出去。';
+    $('#cardTip').textContent=canFile?'按「分享小卡」，在跳出的選單裡點 LINE，就能把小卡傳出去。':'請先長按上面的小卡選「儲存圖片」，再按「分享小卡」打開 LINE，從相簿把小卡傳出去。';
     $('#photoForm').hidden=true;$('#cardOut').hidden=false;window.scrollTo(0,0);
   },'image/jpeg',.9);
 });
