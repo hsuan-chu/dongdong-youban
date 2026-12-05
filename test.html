@@ -55,7 +55,7 @@ button{cursor:pointer}
 .mbtn{display:flex;align-items:center;gap:16px;width:100%;min-height:84px;padding:14px 20px;border-radius:22px;border:0;font-size:26px;font-weight:700;text-align:left}
 .mbtn svg{width:44px;height:44px;flex:none}
 .mbtn i{margin-left:auto;font-style:normal;font-size:30px;opacity:.6}
-.m1{background:var(--green-l);color:var(--green-d)}.m2{background:var(--sun);color:#8a5a12}.m3{background:var(--peach-l);color:#b4512f}
+.m1{background:var(--green-l);color:var(--green-d)}.m4{background:light-dark(#e2eff3,#1c2c31);color:light-dark(#2d6475,#9fd0de)}.m2{background:var(--sun);color:#8a5a12}.m3{background:var(--peach-l);color:#b4512f}
 :root[data-theme=dark] .m2,:root:not([data-theme=light]) .m2{color:light-dark(#8a5a12,#f2cf86)}
 :root[data-theme=dark] .m3,:root:not([data-theme=light]) .m3{color:light-dark(#b4512f,#f6b49b)}
 .help{margin-top:22px;background:var(--card);border-radius:20px;padding:16px 20px;border:2px dashed var(--line)}
@@ -82,6 +82,7 @@ button{cursor:pointer}
 <nav class="menu">
   <button class="mbtn m1" data-go="record"><svg viewBox="0 0 48 48"><g fill="currentColor"><ellipse cx="16" cy="18" rx="7" ry="11"/><circle cx="15" cy="35" r="4.5"/><ellipse cx="33" cy="14" rx="7" ry="11" transform="rotate(10 33 14)"/><circle cx="34" cy="31" r="4.5"/></g></svg>記錄活動<i>›</i></button>
   <button class="mbtn m2" data-go="progress"><svg viewBox="0 0 48 48"><rect x="6" y="26" width="9" height="16" rx="2" fill="#f0a63c"/><rect x="20" y="16" width="9" height="26" rx="2" fill="#e88b2e"/><rect x="34" y="6" width="9" height="36" rx="2" fill="#d4702a"/></svg>我的小進步<i>›</i></button>
+  <button class="mbtn m4" data-go="cheer"><svg viewBox="0 0 48 48"><path d="M24 4l5.6 12.4L43 18l-10 9.2L35.8 41 24 34.2 12.2 41 15 27.2 5 18l13.4-1.6z" fill="#e9b949"/></svg>今日鼓勵<i>›</i></button>
   <button class="mbtn m3" data-go="share"><svg viewBox="0 0 48 48"><path d="M24 42 C8 30 4 22 4 15 A10 10 0 0 1 24 11 A10 10 0 0 1 44 15 C44 22 40 30 24 42Z" fill="#f08a72"/></svg>分享鼓勵<i>›</i></button>
 </nav>
 <details class="help">
@@ -89,7 +90,7 @@ button{cursor:pointer}
   <ol>
     <li>打開網頁，按「記錄活動」。</li>
     <li>填寫今日活動、步數或時間，選擇心情後按「儲存紀錄」。</li>
-    <li>在「我的小進步」查看近七天紀錄，或按「分享鼓勵」傳給夥伴。</li>
+    <li>在「我的小進步」查看近七天紀錄，按「今日鼓勵」看看給自己的鼓勵，或按「分享鼓勵」用 LINE 傳給家人朋友。</li>
   </ol>
   <p style="color:var(--mute);font-size:15px;margin:8px 0 0">小提醒：散步時不用看手機，走完再回來記錄就好。紀錄只存在這支手機的瀏覽器裡。</p>
 </details>
@@ -145,7 +146,8 @@ button{cursor:pointer}
   <h2>儲存好了！</h2>
   <p id="doneMsg"></p>
   <div class="row">
-    <button class="warm" data-go="share">♥ 分享鼓勵給夥伴</button>
+    <button class="warm" data-go="cheer">★ 看今日鼓勵</button>
+    <button class="ghost" data-go="share">分享鼓勵</button>
     <button class="ghost" data-go="progress">看我的小進步</button>
     <button class="ghost" data-go="home">回首頁</button>
   </div>
@@ -194,7 +196,22 @@ button{cursor:pointer}
 <p class="note" id="sampleNote"></p>
 </section>
 
-<!-- 分享鼓勵 -->
+<!-- 今日鼓勵（不連 LINE） -->
+<section class="view" id="v-cheer" aria-label="今日鼓勵">
+<style>
+.cheer{background:light-dark(#fff8e6,#2f2a1c);border-radius:28px;padding:30px 22px;text-align:center;border:2px solid light-dark(#f1dfae,#4a4128)}
+.cheer .star{font-size:56px;line-height:1}
+.cheer p{font-size:23px;line-height:1.75;white-space:pre-wrap;margin:14px 0 0;font-weight:500}
+.again{width:100%;margin-top:16px;min-height:64px;border-radius:32px;border:2px solid light-dark(#d9a92e,#e9c35c);background:var(--card);color:light-dark(#8a6512,#f2cf86);font-size:22px;font-weight:700}
+</style>
+<div class="top"><button class="back" data-go="home" aria-label="回首頁">←</button><h2>今日鼓勵</h2><div class="spacer"></div></div>
+<p style="margin:0 0 12px;color:var(--mute)">依照您今天的紀錄，送您一句鼓勵的話。</p>
+<div class="cheer"><div class="star" aria-hidden="true">🌟</div><p id="cheerTxt" aria-live="polite"></p></div>
+<button class="again" id="againBtn">換一句</button>
+<button class="share-big" data-go="share" style="margin-top:12px">♥ 分享鼓勵</button>
+</section>
+
+<!-- 分享鼓勵（連 LINE） -->
 <section class="view" id="v-share" aria-label="分享鼓勵">
 <style>
 .msg{background:var(--peach-l);border-radius:24px;padding:22px;font-size:21px;line-height:1.7;white-space:pre-wrap;border:2px solid transparent}
@@ -208,7 +225,7 @@ button{cursor:pointer}
 .pal{margin-top:20px;font-size:16px;color:var(--mute);background:var(--card);border-radius:18px;padding:14px 18px;border:1px solid var(--line)}
 </style>
 <div class="top"><button class="back" data-go="home" aria-label="回首頁">←</button><h2>分享鼓勵</h2><div class="spacer"></div></div>
-<p style="margin:0 0 12px;color:var(--mute)">依照今天的紀錄，幫您寫好一段話。可以換一種說法，再傳給大學生夥伴。</p>
+<p style="margin:0 0 12px;color:var(--mute)">依照今天的紀錄，幫您寫好一段話。可以換一種說法，再用 LINE 傳給家人朋友。</p>
 <div class="msg" id="msg" aria-live="polite"></div>
 <div class="pick" id="tone" aria-label="換一種說法">
   <button data-t="0" aria-pressed="true">溫暖版</button><button data-t="1" aria-pressed="false">開心版</button><button data-t="2" aria-pressed="false">邀約版</button>
@@ -218,7 +235,7 @@ button{cursor:pointer}
   <button class="copy" id="copyBtn">複製文字</button>
 </div>
 <p class="toast" id="toast" role="status"></p>
-<div class="pal">青銀互相鼓勵就好，夥伴不一定要馬上回覆。若 LINE 沒有自動打開，可以按「複製文字」，再到 LINE 對話裡貼上。</div>
+<div class="pal">傳出去就好，對方不一定要馬上回覆。若 LINE 沒有自動打開，可以按「複製文字」，再到 LINE 對話裡貼上。</div>
 </section>
 
 </div>
@@ -250,7 +267,7 @@ function load(){
 function save(){try{localStorage.setItem(KEY,JSON.stringify(mem));}catch(e){}}
 
 /* 導覽 */
-const VIEWS=['home','record','progress','share'];
+const VIEWS=['home','record','progress','cheer','share'];
 function show(){
   const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';
   for(const n of VIEWS)$('#v-'+n).classList.toggle('on',n===v);
@@ -258,6 +275,7 @@ function show(){
   if(v==='record')resetForm();
   if(v==='progress')renderProgress();
   if(v==='share')renderShare();
+  if(v==='cheer')renderCheer();
   window.scrollTo(0,0);
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){e.preventDefault();location.hash=b.dataset.go==='home'?'home':b.dataset.go;}});
@@ -330,16 +348,37 @@ document.addEventListener('click',e=>{
 
 /* 分享 */
 let tone=0;
-function makeMsg(){
+function todayInfo(){
   const t=today(),rs=recsOn(t),s=stepsOn(t),m=minsOn(t);
-  const acts=[...new Set(rs.map(r=>r.act))].join('、'),mood=rs.length?rs[rs.length-1].mood:'';
+  return {rs,s,m,acts:[...new Set(rs.map(r=>r.act))].join('、'),mood:rs.length?rs[rs.length-1].mood:''};
+}
+function makeMsg(){
+  const {rs,s,m,acts,mood}=todayInfo();
   const did=rs.length?`今天${acts}${s?`，走了 ${fmt(s)} 步`:''}${m?`，活動了 ${m} 分鐘`:''}，心情${mood}`:'今天還沒運動，不過休息也是照顧自己';
   return [
-    `🌿 動動有伴\n${did}。\n今天也有一點點進步！\n也祝你今天讀書、工作都順順利利 😊`,
-    `🎉 報告好消息！\n${did}～\n今天也有一點點進步！\n你今天也辛苦了，一起加油 💪`,
+    `🌿 動動有伴\n${did}。\n今天也有一點點進步！\n也祝你今天平平安安、順順利利 😊`,
+    `🎉 報告好消息！\n${did}～\n今天也有一點點進步！\n你今天也辛苦了，一起保重身體 💪`,
     `👣 動動有伴\n${did}。\n下次有空，要不要一起去散散步、聊聊天？\n不急著回，有空再說就好 ❤️`
   ][tone];
 }
+let cheerI=0;
+function cheerList(){
+  const {rs,s,m,acts,mood}=todayInfo();
+  if(!rs.length)return [
+    '今天還沒運動也沒關係，\n好好休息，也是在照顧自己。\n想動的時候，再慢慢來就好。',
+    '休息日也很重要！\n身體放鬆了，下次會走得更輕鬆。\n您一直都做得很好。',
+    '不用每天都運動，\n照自己的步調，\n就是最好的步調。'
+  ];
+  const did=`您今天${acts}${s?`，走了 ${fmt(s)} 步`:''}${m?`，活動了 ${m} 分鐘`:''}`;
+  return [
+    `${did}，\n今天也有一點點進步！\n照自己的步調，慢慢來就很好。`,
+    `太棒了！\n${did}。\n為自己拍拍手！`,
+    `${did}，心情${mood}。\n每一步都算數，\n身體會記得您的用心。`,
+    `今天的您，比昨天的自己\n又多動了一點點。\n繼續保持，已經很棒了！`
+  ];
+}
+function renderCheer(){const l=cheerList();$('#cheerTxt').textContent=l[cheerI%l.length];}
+$('#againBtn').addEventListener('click',()=>{cheerI++;renderCheer();});
 function renderShare(){
   const t=makeMsg();$('#msg').textContent=t;$('#toast').textContent='';
   $('#lineBtn').href='https://line.me/R/share?text='+encodeURIComponent(t);
