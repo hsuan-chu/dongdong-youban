@@ -284,10 +284,7 @@ button{cursor:pointer}
 <div id="photoForm">
   <div class="pstep">
     <h3>① 選一張照片</h3>
-    <div class="pick-row">
-      <label class="pick-photo"><span style="font-size:34px">📷</span>拍照<input type="file" id="camIn" accept="image/*" capture="environment"></label>
-      <label class="pick-photo"><span style="font-size:34px">🖼️</span>從相簿選<input type="file" id="photoIn" accept="image/*"></label>
-    </div>
+    <label class="pick-photo"><span style="font-size:34px">🖼️</span>上傳照片<input type="file" id="photoIn" accept="image/*"></label>
     <div class="pprev" id="pprev" hidden><img id="pimg" alt="選好的照片"></div>
   </div>
   <div class="pstep">
@@ -302,7 +299,7 @@ button{cursor:pointer}
   <img id="cardImg" alt="做好的風景小卡">
   <p class="tip" id="cardTip"></p>
   <div class="btns">
-    <button class="line" id="shareCard" type="button" style="border:0;width:100%">分享小卡</button>
+    <button class="line" id="shareCard" type="button" style="border:0;width:100%">在LINE中分享</button>
     <a class="ghost" id="saveCard" download="風景小卡.jpg">儲存圖片</a>
     <button class="ghost" id="againCard" type="button">重新製作</button>
   </div>
@@ -479,7 +476,7 @@ $('#copyBtn').addEventListener('click',async()=>{
 });
 
 /* 風景小卡 */
-let photoImg=null,cardBlob=null,cardURL='';
+let photoImg=null,cardBlob=null,cardURL='',shareFile=false;
 function resetPhoto(){$('#photoForm').hidden=false;$('#cardOut').hidden=true;$('#perr').textContent='';$('#ptoast').textContent='';}
 function onPick(e){
   const f=e.target.files&&e.target.files[0];if(!f)return;
@@ -488,7 +485,6 @@ function onPick(e){
   im.src=URL.createObjectURL(f);e.target.value='';
 }
 $('#photoIn').addEventListener('change',onPick);
-$('#camIn').addEventListener('change',onPick);
 $('#pchips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)$('#ptxt').value=b.textContent;});
 function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();}
 function wrapLines(x,t,maxW,maxL){const out=[];let cur='';for(const ch of t){if(x.measureText(cur+ch).width>maxW){out.push(cur);cur=ch;if(out.length===maxL)break;}else cur+=ch;}if(out.length<maxL&&cur)out.push(cur);return out;}
@@ -515,13 +511,14 @@ $('#makeBtn').addEventListener('click',async()=>{
     cardBlob=b;if(cardURL)URL.revokeObjectURL(cardURL);cardURL=URL.createObjectURL(b);
     $('#cardImg').src=cardURL;$('#saveCard').href=cardURL;
     const canFile=!!(navigator.canShare&&navigator.canShare({files:[new File([b],'card.jpg',{type:'image/jpeg'})]}));
-    $('#shareCard').hidden=!canFile;
-    $('#cardTip').textContent=canFile?'按「分享小卡」，再選 LINE 就能傳出去。':'這支手機不能直接分享圖片：請長按上面的小卡選「儲存圖片」，再到 LINE 從相簿傳送。';
+    shareFile=canFile;
+    $('#cardTip').textContent=canFile?'按「在LINE中分享」，在跳出的選單裡點 LINE，就能把小卡傳出去。':'請先長按上面的小卡選「儲存圖片」，再按「在LINE中分享」打開 LINE，從相簿把小卡傳出去。';
     $('#photoForm').hidden=true;$('#cardOut').hidden=false;window.scrollTo(0,0);
   },'image/jpeg',.9);
 });
 $('#shareCard').addEventListener('click',async()=>{
   if(!cardBlob)return;
+  if(!shareFile){location.href='https://line.me/R/nv/chat';return;}
   try{await navigator.share({files:[new File([cardBlob],'風景小卡.jpg',{type:'image/jpeg'})],text:'🌿 '+$('#ptxt').value.trim()});$('#ptoast').textContent='✓ 已打開分享';}
   catch(e){if(e&&e.name!=='AbortError')$('#ptoast').textContent='沒有分享成功，可以長按小卡儲存，再到 LINE 傳送';}
 });
