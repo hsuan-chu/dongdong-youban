@@ -24,6 +24,7 @@ h1,h2{margin:0;line-height:1.15;text-wrap:balance}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--peach);outline-offset:3px}
+[hidden]{display:none!important}
 .view{display:none}.view.on{display:block;animation:in .25s ease}
 @keyframes in{from{opacity:0;transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -55,7 +56,7 @@ button{cursor:pointer}
 .mbtn{display:flex;align-items:center;gap:16px;width:100%;min-height:84px;padding:14px 20px;border-radius:22px;border:0;font-size:26px;font-weight:700;text-align:left}
 .mbtn svg{width:44px;height:44px;flex:none}
 .mbtn i{margin-left:auto;font-style:normal;font-size:30px;opacity:.6}
-.m1{background:var(--green-l);color:var(--green-d)}.m4{background:light-dark(#e2eff3,#1c2c31);color:light-dark(#2d6475,#9fd0de)}.m2{background:var(--sun);color:#8a5a12}.m3{background:var(--peach-l);color:#b4512f}
+.m1{background:var(--green-l);color:var(--green-d)}.m5{background:light-dark(#e6f0e9,#1f2e26);color:light-dark(#2f6a4a,#9fd8b5)}.m4{background:light-dark(#e2eff3,#1c2c31);color:light-dark(#2d6475,#9fd0de)}.m2{background:var(--sun);color:#8a5a12}.m3{background:var(--peach-l);color:#b4512f}
 :root[data-theme=dark] .m2,:root:not([data-theme=light]) .m2{color:light-dark(#8a5a12,#f2cf86)}
 :root[data-theme=dark] .m3,:root:not([data-theme=light]) .m3{color:light-dark(#b4512f,#f6b49b)}
 .help{margin-top:22px;background:var(--card);border-radius:20px;padding:16px 20px;border:2px dashed var(--line)}
@@ -84,6 +85,7 @@ button{cursor:pointer}
   <button class="mbtn m2" data-go="progress"><svg viewBox="0 0 48 48"><rect x="6" y="26" width="9" height="16" rx="2" fill="#f0a63c"/><rect x="20" y="16" width="9" height="26" rx="2" fill="#e88b2e"/><rect x="34" y="6" width="9" height="36" rx="2" fill="#d4702a"/></svg>我的小進步<i>›</i></button>
   <button class="mbtn m4" data-go="cheer"><svg viewBox="0 0 48 48"><path d="M24 4l5.6 12.4L43 18l-10 9.2L35.8 41 24 34.2 12.2 41 15 27.2 5 18l13.4-1.6z" fill="#e9b949"/></svg>今日鼓勵<i>›</i></button>
   <button class="mbtn m3" data-go="share"><svg viewBox="0 0 48 48"><path d="M24 42 C8 30 4 22 4 15 A10 10 0 0 1 24 11 A10 10 0 0 1 44 15 C44 22 40 30 24 42Z" fill="#f08a72"/></svg>分享鼓勵<i>›</i></button>
+  <button class="mbtn m5" data-go="photo"><svg viewBox="0 0 48 48"><rect x="4" y="12" width="40" height="28" rx="6" fill="#6a9fb5"/><rect x="16" y="7" width="16" height="8" rx="3" fill="#6a9fb5"/><circle cx="24" cy="26" r="9" fill="#fff"/><circle cx="24" cy="26" r="5.5" fill="#3f7186"/></svg>風景小卡<i>›</i></button>
 </nav>
 <details class="help">
   <summary>使用說明（點我打開）</summary>
@@ -115,6 +117,8 @@ button{cursor:pointer}
 .num em{font-style:normal;font-size:20px;white-space:nowrap}
 .quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .quick button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--green-l);color:var(--green-d);font-size:16px}
+.other{margin-top:10px;width:100%;height:56px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-size:20px;padding:0 14px}
+.other:focus{border-color:var(--green);outline:none}
 .moods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .moods .chip span{font-size:30px}
 .save{width:100%;min-height:72px;border:0;border-radius:36px;background:var(--green);color:#fff;font-size:26px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 6px 0 var(--green-d)}
@@ -130,7 +134,8 @@ button{cursor:pointer}
 </style>
 <div class="top"><button class="back" data-go="home" aria-label="回首頁">←</button><h2>記錄今天的活動</h2><div class="spacer"></div></div>
 <form class="form" id="recForm" novalidate>
-  <div><div class="lab">🚶 活動</div><div class="chips" id="acts"></div></div>
+  <div><div class="lab">🚶 活動</div><div class="chips" id="acts"></div>
+    <input class="other" id="otherTxt" type="text" maxlength="20" placeholder="寫下做了什麼，例如：跳舞、爬樓梯" aria-label="其他活動名稱" hidden></div>
   <div>
     <div class="lab">👣 步數或時間 <small>(選一種填)</small></div>
     <div class="seg" id="unitSeg"><button type="button" data-u="steps" aria-pressed="true">步數</button><button type="button" data-u="mins" aria-pressed="false">活動時間</button></div>
@@ -194,6 +199,21 @@ button{cursor:pointer}
 </div>
 <button class="share-big" data-go="share">♥ 分享鼓勵</button>
 <p class="note" id="sampleNote"></p>
+<style>
+.ask{position:fixed;inset:0;background:rgba(20,26,20,.55);display:grid;place-items:center;padding:20px;z-index:10}
+.ask>div{background:var(--card);border-radius:24px;padding:26px 22px;max-width:400px;width:100%;text-align:center}
+.ask h3{margin:0 0 8px;font-size:24px}
+.ask p{margin:0 0 20px;color:var(--mute)}
+.ask .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.ask button{min-height:60px;border-radius:30px;font-size:21px;font-weight:700}
+.ask .no{border:2px solid var(--green);background:transparent;color:var(--green-d)}
+.ask .yes{border:0;background:#c0392b;color:#fff}
+</style>
+<div class="ask" id="askDel" hidden role="dialog" aria-modal="true" aria-labelledby="askT"><div>
+  <h3 id="askT">確定要刪除這筆紀錄嗎？</h3>
+  <p id="askD"></p>
+  <div class="row"><button class="no" id="delNo">取消</button><button class="yes" id="delYes">刪除</button></div>
+</div></div>
 </section>
 
 <!-- 今日鼓勵（不連 LINE） -->
@@ -238,6 +258,58 @@ button{cursor:pointer}
 <div class="pal">傳出去與朋友互相鼓勵。若 LINE 沒有自動打開，可以按「複製文字」，再到 LINE 對話裡貼上。</div>
 </section>
 
+<!-- 風景小卡 -->
+<section class="view" id="v-photo" aria-label="風景小卡">
+<style>
+.pstep{background:var(--card);border-radius:24px;padding:20px;border:2px solid var(--line);margin-bottom:14px}
+.pstep h3{margin:0 0 12px;font-size:21px}
+.pick-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.pick-photo{position:relative;flex-direction:column;padding:10px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:72px;border-radius:20px;border:3px dashed var(--green);background:var(--green-l);color:var(--green-d);font-size:23px;font-weight:700;cursor:pointer;text-align:center}
+.pick-photo input{position:absolute;width:1px;height:1px;opacity:0}
+.pick-photo:focus-within{outline:3px solid var(--peach);outline-offset:3px}
+.pprev{margin-top:12px;border-radius:18px;overflow:hidden;background:var(--bg)}
+.pprev img{display:block;width:100%;max-height:420px;object-fit:contain}
+.ptxt{width:100%;height:60px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-size:20px;padding:0 14px}
+.ptxt:focus{border-color:var(--green);outline:none}
+.pchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pchips button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--sun);font-size:16px}
+.make{width:100%;min-height:72px;border:0;border-radius:36px;background:var(--green);color:#fff;font-size:25px;font-weight:700;box-shadow:0 6px 0 var(--green-d)}
+.card-out img{display:block;width:100%;border-radius:20px;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.card-out .tip{color:var(--mute);font-size:16px;text-align:center;margin:12px 0}
+.card-out .btns{display:grid;gap:12px}
+.card-out a.ghost{display:flex;align-items:center;justify-content:center;text-decoration:none}
+</style>
+<div class="top"><button class="back" data-go="home" aria-label="回首頁">←</button><h2>風景小卡</h2><div class="spacer"></div></div>
+<p style="margin:0 0 12px;color:var(--mute)">散步時看到喜歡的風景，拍下來吧！回家後從相簿選一張，寫一句心情，就能做成小卡傳給家人朋友。</p>
+<div id="photoForm">
+  <div class="pstep">
+    <h3>① 選一張照片</h3>
+    <div class="pick-row">
+      <label class="pick-photo"><span style="font-size:34px">📷</span>拍照<input type="file" id="camIn" accept="image/*" capture="environment"></label>
+      <label class="pick-photo"><span style="font-size:34px">🖼️</span>從相簿選<input type="file" id="photoIn" accept="image/*"></label>
+    </div>
+    <div class="pprev" id="pprev" hidden><img id="pimg" alt="選好的照片"></div>
+  </div>
+  <div class="pstep">
+    <h3>② 寫一句心情</h3>
+    <input class="ptxt" id="ptxt" type="text" maxlength="30" placeholder="例如：今天的天空好藍" aria-label="一句心情">
+    <div class="pchips" id="pchips"><button type="button">今天的天空好藍</button><button type="button">路邊的花開了</button><button type="button">走到這裡好舒服</button><button type="button">又發現一個好地方</button></div>
+  </div>
+  <p class="err" id="perr" role="alert"></p>
+  <button class="make" id="makeBtn" type="button">製作小卡</button>
+</div>
+<div class="card-out" id="cardOut" hidden>
+  <img id="cardImg" alt="做好的風景小卡">
+  <p class="tip" id="cardTip"></p>
+  <div class="btns">
+    <button class="line" id="shareCard" type="button" style="border:0;width:100%">分享小卡</button>
+    <a class="ghost" id="saveCard" download="風景小卡.jpg">儲存圖片</a>
+    <button class="ghost" id="againCard" type="button">重新製作</button>
+  </div>
+  <p class="toast" id="ptoast" role="status"></p>
+</div>
+</section>
+
 </div>
 
 <script>
@@ -267,7 +339,7 @@ function load(){
 function save(){try{localStorage.setItem(KEY,JSON.stringify(mem));}catch(e){}}
 
 /* 導覽 */
-const VIEWS=['home','record','progress','cheer','share'];
+const VIEWS=['home','record','progress','cheer','share','photo'];
 function show(){
   const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';
   for(const n of VIEWS)$('#v-'+n).classList.toggle('on',n===v);
@@ -276,6 +348,7 @@ function show(){
   if(v==='progress')renderProgress();
   if(v==='share')renderShare();
   if(v==='cheer')renderCheer();
+  if(v==='photo')resetPhoto();
   window.scrollTo(0,0);
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){e.preventDefault();location.hash=b.dataset.go==='home'?'home':b.dataset.go;}});
@@ -293,7 +366,7 @@ function renderHome(){
 }
 
 /* 記錄表單 */
-let st={act:'散步',unit:'steps',mood:''};
+let st={act:'散步',unit:'steps',mood:''},saving=false;
 const chipHTML=(arr,key)=>arr.map(([t,e])=>`<button type="button" class="chip" data-${key}="${t}" aria-pressed="false"><div><span>${e}</span>${t}</div></button>`).join('');
 $('#acts').innerHTML=chipHTML(ACTS,'a');
 $('#moods').innerHTML=chipHTML(MOODS,'m');
@@ -303,10 +376,11 @@ function paint(){
   for(const b of document.querySelectorAll('[data-u]'))b.setAttribute('aria-pressed',b.dataset.u===st.unit);
   $('#unitLbl').textContent=st.unit==='steps'?'步':'分鐘';
   $('#amt').placeholder=st.unit==='steps'?'例如 3280':'例如 30';
+  $('#otherTxt').hidden=st.act!=='其他';
   const q=st.unit==='steps'?[1000,2000,3000,5000]:[10,20,30,60];
   $('#quick').innerHTML=q.map(v=>`<button type="button" data-q="${v}">${fmt(v)} ${st.unit==='steps'?'步':'分'}</button>`).join('');
 }
-function resetForm(){st={act:'散步',unit:'steps',mood:''};$('#amt').value='';$('#err').textContent='';$('#recForm').hidden=false;$('#doneBox').hidden=true;paint();}
+function resetForm(){st={act:'散步',unit:'steps',mood:''};$('#amt').value='';$('#otherTxt').value='';saving=false;$('#err').textContent='';$('#recForm').hidden=false;$('#doneBox').hidden=true;paint();}
 $('#recForm').addEventListener('click',e=>{
   const a=e.target.closest('[data-a]'),m=e.target.closest('[data-m]'),u=e.target.closest('[data-u]'),q=e.target.closest('[data-q]');
   if(a){st.act=a.dataset.a;if(['唱歌','太極','伸展'].includes(st.act))st.unit='mins';else if(['散步'].includes(st.act))st.unit='steps';}
@@ -314,16 +388,22 @@ $('#recForm').addEventListener('click',e=>{
   if(u){st.unit=u.dataset.u;$('#amt').value='';}
   if(q)$('#amt').value=q.dataset.q;
   if(a||m||u||q){$('#err').textContent='';paint();}
+  if(a&&st.act==='其他')$('#otherTxt').focus();
 });
 $('#recForm').addEventListener('submit',e=>{
   e.preventDefault();
+  if(saving)return;
+  const other=$('#otherTxt').value.trim();
+  if(st.act==='其他'&&!other){$('#err').textContent='請寫下做了什麼活動喔';$('#otherTxt').focus();return;}
+  const act=st.act==='其他'?other:st.act;
   const v=parseInt($('#amt').value,10);
   if(!v||v<1){$('#err').textContent=st.unit==='steps'?'請填寫今天走了幾步喔':'請填寫活動了幾分鐘喔';$('#amt').focus();return;}
   if(st.unit==='mins'&&v>600||v>60000){$('#err').textContent='數字好像太大了，請再確認一次';return;}
   if(!st.mood){$('#err').textContent='請選一個今天的心情';return;}
-  const d=load();d.recs.push({id:Date.now().toString(36),date:today(),act:st.act,unit:st.unit,amt:v,mood:st.mood,at:Date.now()});save();
-  $('#recForm').hidden=true;$('#doneBox').hidden=false;
-  $('#doneMsg').textContent=`今天${st.act} ${st.unit==='steps'?fmt(v)+' 步':v+' 分鐘'}，心情${st.mood}。今天也有一點點進步！`;
+  saving=true;
+  const d=load();d.recs.push({id:Date.now().toString(36),date:today(),act,unit:st.unit,amt:v,mood:st.mood,at:Date.now()});save();
+  $('#recForm').hidden=true;$('#doneBox').hidden=false;window.scrollTo(0,0);
+  $('#doneMsg').textContent=`今天${act} ${st.unit==='steps'?fmt(v)+' 步':v+' 分鐘'}，心情${st.mood}。今天也有一點點進步！`;
 });
 
 /* 進步 */
@@ -340,9 +420,14 @@ function renderProgress(){
   const hasS=load().recs.some(r=>r.sample);
   $('#sampleNote').innerHTML=hasS?'標「範例」的是先放好的示範紀錄，方便測試圖表。<br><button id="clrS">清除範例紀錄</button>':'';
 }
+let delId=null;
+const closeAsk=()=>{$('#askDel').hidden=true;delId=null;};
+$('#delNo').addEventListener('click',closeAsk);
+$('#askDel').addEventListener('click',e=>{if(e.target.id==='askDel')closeAsk();});
+$('#delYes').addEventListener('click',()=>{const x=load();x.recs=x.recs.filter(r=>r.id!==delId);save();closeAsk();renderProgress();});
 document.addEventListener('click',e=>{
   const d=e.target.closest('[data-del]');
-  if(d){const x=load();x.recs=x.recs.filter(r=>r.id!==d.dataset.del);save();renderProgress();}
+  if(d){const r=load().recs.find(r=>r.id===d.dataset.del);if(r){delId=r.id;const dt=new Date(r.date+'T00:00');$('#askD').textContent=`${dt.getMonth()+1}/${dt.getDate()} ${r.act} ${amtTxt(r)}，刪除後就找不回來了。`;$('#askDel').hidden=false;$('#delNo').focus();}}
   if(e.target.id==='clrS'){const x=load();x.recs=x.recs.filter(r=>!r.sample);save();renderProgress();}
 });
 
@@ -392,6 +477,55 @@ $('#copyBtn').addEventListener('click',async()=>{
   catch(e){const r=document.createRange();r.selectNodeContents($('#msg'));const s=getSelection();s.removeAllRanges();s.addRange(r);
     try{document.execCommand('copy');$('#toast').textContent='✓ 已複製！到 LINE 貼上就可以傳了';}catch(_){$('#toast').textContent='已幫您選好文字，請長按後選「複製」';}}
 });
+
+/* 風景小卡 */
+let photoImg=null,cardBlob=null,cardURL='';
+function resetPhoto(){$('#photoForm').hidden=false;$('#cardOut').hidden=true;$('#perr').textContent='';$('#ptoast').textContent='';}
+function onPick(e){
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  const im=new Image();im.onload=()=>{photoImg=im;$('#pimg').src=im.src;$('#pprev').hidden=false;$('#perr').textContent='';};
+  im.onerror=()=>{$('#perr').textContent='這張照片打不開，請換一張試試';};
+  im.src=URL.createObjectURL(f);e.target.value='';
+}
+$('#photoIn').addEventListener('change',onPick);
+$('#camIn').addEventListener('change',onPick);
+$('#pchips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)$('#ptxt').value=b.textContent;});
+function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();}
+function wrapLines(x,t,maxW,maxL){const out=[];let cur='';for(const ch of t){if(x.measureText(cur+ch).width>maxW){out.push(cur);cur=ch;if(out.length===maxL)break;}else cur+=ch;}if(out.length<maxL&&cur)out.push(cur);return out;}
+$('#makeBtn').addEventListener('click',async()=>{
+  const txt=$('#ptxt').value.trim();
+  if(!photoImg){$('#perr').textContent='請先選一張照片喔';return;}
+  if(!txt){$('#perr').textContent='請寫一句心情喔';$('#ptxt').focus();return;}
+  const F='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
+  try{await document.fonts.load('700 60px "Noto Sans TC"');}catch(e){}
+  const iw=photoImg.naturalWidth,ih=photoImg.naturalHeight,bx=60,by=60,bw=960,bh=Math.round(bw*ih/iw);
+  const W=1080,H=by+bh+470,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  x.fillStyle='#faf6ee';x.fillRect(0,0,W,H);
+  x.save();rr(x,bx,by,bw,bh,40);x.clip();x.drawImage(photoImg,bx,by,bw,bh);x.restore();
+  const ty=by+bh+120;
+  x.textAlign='center';x.fillStyle='#2a3a26';x.font='700 62px '+F;
+  const ls=wrapLines(x,'「'+txt+'」',920,2);ls.forEach((l,i)=>x.fillText(l,W/2,ty+i*84));
+  const {s,m,acts}=todayInfo();
+  const rec=acts?`今天${acts}${s?`，走了 ${fmt(s)} 步`:''}${m?`，活動了 ${m} 分鐘`:''}`:'今天也出門走走，看看風景';
+  x.fillStyle='#5e8a3e';x.font='500 40px '+F;x.fillText(wrapLines(x,rec,920,1)[0]||'',W/2,ty+ls.length*84+20);
+  const d=new Date();x.fillStyle='#8a9a82';x.font='500 32px '+F;
+  x.fillText(`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()} · 動動有伴`,W/2,H-60);
+  c.toBlob(b=>{
+    if(!b){$('#perr').textContent='小卡做不出來，請再試一次';return;}
+    cardBlob=b;if(cardURL)URL.revokeObjectURL(cardURL);cardURL=URL.createObjectURL(b);
+    $('#cardImg').src=cardURL;$('#saveCard').href=cardURL;
+    const canFile=!!(navigator.canShare&&navigator.canShare({files:[new File([b],'card.jpg',{type:'image/jpeg'})]}));
+    $('#shareCard').hidden=!canFile;
+    $('#cardTip').textContent=canFile?'按「分享小卡」，再選 LINE 就能傳出去。':'這支手機不能直接分享圖片：請長按上面的小卡選「儲存圖片」，再到 LINE 從相簿傳送。';
+    $('#photoForm').hidden=true;$('#cardOut').hidden=false;window.scrollTo(0,0);
+  },'image/jpeg',.9);
+});
+$('#shareCard').addEventListener('click',async()=>{
+  if(!cardBlob)return;
+  try{await navigator.share({files:[new File([cardBlob],'風景小卡.jpg',{type:'image/jpeg'})],text:'🌿 '+$('#ptxt').value.trim()});$('#ptoast').textContent='✓ 已打開分享';}
+  catch(e){if(e&&e.name!=='AbortError')$('#ptoast').textContent='沒有分享成功，可以長按小卡儲存，再到 LINE 傳送';}
+});
+$('#againCard').addEventListener('click',resetPhoto);
 
 show();
 }
